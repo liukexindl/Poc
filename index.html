@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>日股デイリー監視ボード | 5016・5707</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="page__header">
+        <div>
+          <p class="eyebrow">Daily Watch</p>
+          <h1>日股株価監視ページ</h1>
+          <p class="subtitle">主要ウォッチ：<span class="badge">5016</span> + <span class="badge">5707</span></p>
+        </div>
+        <div class="meta">
+          <div class="meta__label">最終更新</div>
+          <div class="meta__value" id="last-updated">--:--</div>
+          <button class="button" id="refresh-btn">最新データを更新</button>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="card">
+          <div class="card__header">
+            <h2>注目銘柄サマリー</h2>
+            <span class="pill">デイリー</span>
+          </div>
+          <div class="cards" id="highlight-cards"></div>
+        </section>
+
+        <section class="card">
+          <div class="card__header">
+            <h2>監視スケジュール</h2>
+            <span class="pill pill--ghost">JST</span>
+          </div>
+          <ul class="schedule">
+            <li>
+              <span class="schedule__time">09:00</span>
+              <span class="schedule__text">寄り付き確認（ギャップ、出来高）</span>
+            </li>
+            <li>
+              <span class="schedule__time">11:30</span>
+              <span class="schedule__text">前場引けのトレンド確認</span>
+            </li>
+            <li>
+              <span class="schedule__time">14:30</span>
+              <span class="schedule__text">後場の加速/失速をチェック</span>
+            </li>
+            <li>
+              <span class="schedule__time">15:30</span>
+              <span class="schedule__text">引け値と日中レンジ整理</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="card card--wide">
+          <div class="card__header">
+            <h2>ウォッチリスト詳細</h2>
+            <span class="pill">日次</span>
+          </div>
+          <div class="table" id="watchlist-table"></div>
+        </section>
+
+        <section class="card">
+          <div class="card__header">
+            <h2>メモ & アラート</h2>
+            <span class="pill pill--ghost">戦略</span>
+          </div>
+          <ul class="notes">
+            <li>5016は原油動向と連動しやすいので、NY原油と米国株の動きを同時にチェック。</li>
+            <li>5707は金属価格と為替感応度が高い。ドル/円の急変に注意。</li>
+            <li>出来高が平均の1.5倍を超えたら、当日ニュースを必ず確認。</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
